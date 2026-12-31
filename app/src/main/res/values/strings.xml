@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RZZ Launcher</string>
+    <string name="settings_title">RZZ Settings</string>
+    <string name="notification_service_label">RZZ Notification Center</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rzz_bg">#0B0712</color>
+    <color name="rzz_bg2">#130D1D</color>
+    <color name="rzz_card">#1B1229</color>
+    <color name="rzz_elevated">#241735</color>
+    <color name="rzz_primary">#9B5CFF</color>
+    <color name="rzz_secondary">#7136C8</color>
+    <color name="rzz_accent">#BB86FC</color>
+    <color name="rzz_highlight">#D4B5FF</color>
+    <color name="rzz_text">#F5F0FC</color>
+    <color name="rzz_text2">#B7A9C9</color>
+    <color name="rzz_divider">#38264C</color>
+</resources>
