@@ -8,7 +8,9 @@ Android launcher project (`com.rzz.launcher`), minimum Android 12 (API 31), JDK 
 ./gradlew clean testDebugUnitTest assembleDebug
 ```
 
-The installable debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions performs the same tests and build on pushes and pull requests to `main`; download the `rzz-launcher-debug` artifact from the completed workflow run. Debug builds use the standard debug signing key. No private release keystore is stored in this repository; a signed release APK is not produced until a developer configures a private signing key.
+The installable debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions performs the same tests and build on pushes and pull requests to `main`; download the `rzz-launcher-debug` artifact from the completed workflow run. Debug builds use the standard debug signing key.
+
+To also build a signed release artifact, add these repository Actions secrets: `ANDROID_KEYSTORE_BASE64` (base64-encoded private JKS/PKCS12 keystore), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. The workflow skips release signing when all are unset, and rejects partial configuration. Never commit the keystore or signing passwords.
 
 ## Permission Manager
 

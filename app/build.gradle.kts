@@ -1,4 +1,15 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("com.google.devtools.ksp") }
+val releaseSigningValues = listOf(
+    System.getenv("RZZ_KEYSTORE_PATH"),
+    System.getenv("RZZ_KEYSTORE_PASSWORD"),
+    System.getenv("RZZ_KEY_ALIAS"),
+    System.getenv("RZZ_KEY_PASSWORD")
+)
+val releaseSigningConfigured = releaseSigningValues.all { !it.isNullOrBlank() }
+require(releaseSigningValues.none { !it.isNullOrBlank() } || releaseSigningConfigured) {
+    "Set all RZZ release signing environment variables or leave all of them unset."
+}
+
 android {
     namespace = "com.rzz.launcher"
     compileSdk = 34
@@ -10,7 +21,23 @@ android {
         versionName = "1.0.0-core"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    buildTypes { release { isMinifyEnabled = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") } }
+    if (releaseSigningConfigured) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(requireNotNull(releaseSigningValues[0]))
+                storePassword = requireNotNull(releaseSigningValues[1])
+                keyAlias = requireNotNull(releaseSigningValues[2])
+                keyPassword = requireNotNull(releaseSigningValues[3])
+            }
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (releaseSigningConfigured) signingConfig = signingConfigs.getByName("release")
+        }
+    }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
     sourceSets { getByName("test").java.srcDir("src/test/kotlin"); getByName("androidTest").java.srcDir("src/androidTest/kotlin") }
