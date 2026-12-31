@@ -3,11 +3,14 @@
 | Check | Result |
 |---|---|
 | Project extraction, root structure, manifest/resource XML | Passed |
-| Gradle wrapper 8.7 present and wrapper distribution SHA-256 pinned | Passed |
-| JDK 17 installed for local validation | Passed |
-| Gradle project configuration | Blocked: Android Gradle Plugin resolution failed because Google's Android Maven host is unavailable from this environment |
-| Android SDK Platform 34 / Build Tools | Not installed locally |
-| Unit tests and APK build | Not run locally; configured in `.github/workflows/android.yml` |
-| Instrumented tests / device installation | Not run; no Android device or emulator is available |
+| Gradle wrapper 8.7 and pinned distribution SHA-256 | Passed |
+| Shizuku API 13.1.5 symbols and provider manifest | Verified against official Maven artifacts |
+| Hosted JDK 17 / Android SDK 34 project verification | Passed |
+| `clean testDebugUnitTest assembleDebug` | Passed in GitHub Actions |
+| Debug APK artifact | Downloaded and ZIP integrity checked; 5.7 MiB APK with Android APK signing block |
+| Signed release APK | Skipped; signing secrets are not configured |
+| Device installation / instrumented tests | Not run; no device or emulator was available |
 
-The GitHub Actions workflow installs JDK 17 and Android SDK 34, runs `clean testDebugUnitTest assembleDebug`, and uploads `app/build/outputs/apk/debug/*.apk` as the `rzz-launcher-debug` artifact. The APK should only be reported as buildable after that workflow succeeds.
+Final workflow run: [52971621731](https://github.com/SENDIRI689/gokilll/actions/runs/52971621731). Download the `rzz-launcher-debug` artifact from that run. It contains `app-debug.apk`; GitHub retains the artifact for 14 days.
+
+Release signing is configured to use repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. No keystore or signing credentials are stored in the repository.

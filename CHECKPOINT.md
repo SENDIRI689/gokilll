@@ -8,4 +8,4 @@ Implemented:
 - Permission onboarding after the existing launcher setup steps.
 - GitHub Actions workflow for JDK 17, Android SDK 34, unit tests, debug APK build, and APK artifact upload.
 
-Local validation is currently limited by Android build repository access: the environment cannot resolve Google's Android Maven host, so the Android Gradle Plugin could not be resolved. The Android SDK is also not installed locally. See `TESTING_REPORT.md`; GitHub Actions is configured to perform the full build in its hosted Android environment.
+GitHub Actions completed the JDK 17/Android SDK 34 build and uploaded the installable debug APK. Device/emulator installation and instrumented tests were not run. See `TESTING_REPORT.md` for the workflow run and artifact.
